@@ -1,0 +1,384 @@
+/* Layout and typography follow the Nerfies project page (CC BY-SA 4.0); fonts fall back to local system fonts so
+   the page works offline. */
+:root {
+  --ink: #1E2633;
+  --muted: #65717D;
+  --rose: #0F4D92;
+  --rule: #E3E7EC;
+}
+
+body {
+  font-family: 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--ink);
+}
+
+.publication-title,
+.publication-authors,
+.title,
+.compare-head {
+  font-family: 'Google Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.publication-authors {
+  color: #555;
+}
+
+/* author names link to personal pages (Nerfies style); each name and affiliation wraps as one unit */
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+  margin: 0 0.3rem;
+}
+
+.publication-authors.affiliations {
+  margin-top: 0.3rem;
+}
+
+/* title on one line on desktop; scales with the viewport and wraps on narrow screens */
+.publication-title {
+  font-size: clamp(1.4rem, 2.4vw, 2rem) !important;
+  line-height: 1.25;
+}
+
+@media screen and (min-width: 1024px) {
+  .publication-title {
+    white-space: nowrap;
+  }
+}
+
+/* Paper / Code buttons under the authors (Nerfies style); icons are inline SVG so the page needs no icon font */
+.publication-links {
+  margin-top: 1rem;
+}
+
+.link-block {
+  display: inline-block;
+}
+
+.link-block a {
+  margin: 5px 3px;
+}
+
+.link-block .icon svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser video,
+.compare video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: #000;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+}
+
+.section-intro {
+  margin-bottom: 1.5rem;
+}
+
+/* heading sizes: section 1.5rem, subsection 1.2rem, sub-subsection 1.05rem (Bulma's is-3 / is-4 / is-5 are larger) */
+.section h2.title {
+  font-size: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+h3.title.subsection-title,
+h3.title.coupling-title {
+  font-size: 1.2rem;
+}
+
+h4.title.subsection-title {
+  font-size: 1.05rem;
+}
+
+.subsection-title {
+  margin-top: 2.5rem !important;
+}
+
+.subsection-title .tag-note {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin-left: 0.4rem;
+}
+
+/* Base | RoSE side-by-side videos (the video file holds both halves, separated by a 16 px white gap) */
+.compare {
+  margin-bottom: 2.25rem;
+}
+
+.compare-head {
+  display: flex;
+  gap: 0.95%;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.compare-head span {
+  flex: 1;
+  text-align: center;
+}
+
+/* Base / RoSE labels: video heads, ImageNet rows and running text use the same colors */
+.label-base {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.label-rose {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.prompt {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.5rem;
+  color: #333;
+}
+
+/* two comparisons (four videos) per row by default */
+.compare-grid {
+  margin-bottom: 0.5rem !important;
+}
+
+.compare-grid .compare {
+  margin-bottom: 0.5rem;
+}
+
+.compare-grid .compare-head {
+  font-size: 0.95rem;
+}
+
+.compare-grid .prompt {
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+/* three comparisons (six videos) per row */
+.compare-grid.is-three .compare-head {
+  font-size: 0.85rem;
+}
+
+.compare-grid.is-three .prompt {
+  font-size: 0.85rem;
+}
+
+/* first subsection right below a section title */
+h2.title + .subsection-title {
+  margin-top: 0.5rem !important;
+}
+
+/* role coupling analysis (paper Sec. 3) */
+.analysis-fig {
+  margin: 0 0 1rem;
+}
+
+.analysis-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* paper Fig. 1 (full row) and Figs. 2 / 3 (one per column), kept below their available width */
+.analysis-fig.is-wide {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.analysis-fig.is-wide img {
+  max-width: 780px;
+}
+
+.analysis-cols .analysis-fig img {
+  max-width: 400px;
+}
+
+.analysis-cols {
+  margin-top: 0.5rem;
+}
+
+/* text under the two coupling figures, a step below body size */
+.analysis-cols .content {
+  font-size: 0.9rem;
+}
+
+.coupling-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem !important;
+}
+
+.coupling-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.coupling-num.is-writer {
+  background: #0F4D92;
+}
+
+.coupling-num.is-reader {
+  background: #297345;
+}
+
+.role-writer {
+  color: #0F4D92;
+  font-weight: 600;
+}
+
+.role-denoiser {
+  color: #79539B;
+  font-weight: 600;
+}
+
+/* ImageNet grid: one label column + six samples */
+.imagenet-grid {
+  display: grid;
+  grid-template-columns: auto repeat(6, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.imagenet-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.imagenet-grid .row-label {
+  font-family: 'Google Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.imagenet-grid .class-label {
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* language modeling: the table and the two figure panels side by side, one per column */
+.lm-row .column {
+  display: flex;
+  flex-direction: column;
+}
+
+.lm-row .subsection-title {
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* the table sits in a box with the figures' aspect ratio, so all three captions start at the same height */
+.lm-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.lm-body.is-table {
+  aspect-ratio: 960 / 812;
+}
+
+@media screen and (max-width: 768px) {
+  .lm-body.is-table {
+    aspect-ratio: auto;
+  }
+}
+
+.lm-row .caption {
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+}
+
+.lm-table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+/* thead / tbody in the selectors: Bulma's "table th:not([align])" would otherwise win and left-align headers */
+.lm-table thead th,
+.lm-table tbody td {
+  padding: 0.3rem 0.45rem;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.lm-table thead th[rowspan],
+.lm-table tbody td:first-child {
+  text-align: left;
+}
+
+.lm-table th {
+  font-weight: 600;
+}
+
+.lm-table thead tr:first-child th {
+  border-top: 1.5px solid var(--ink);
+}
+
+.lm-table thead tr:last-child th {
+  font-weight: 400;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
+}
+
+.lm-table tbody tr:last-child td {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.lm-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.footer {
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+@media screen and (max-width: 768px) {
+  .imagenet-grid {
+    gap: 4px;
+  }
+  .imagenet-grid .class-label,
+  .imagenet-grid .row-label {
+    font-size: 0.7rem;
+  }
+}

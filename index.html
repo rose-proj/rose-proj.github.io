@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project page for Learning Role Separation in Autoregressive Diffusion Models (RoSE).">
+  <title>Learning Role Separation in Autoregressive Diffusion Models</title>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+<!-- ============================================================ title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Learning Role Separation in Autoregressive Diffusion Models</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://hzhupku.github.io/">Hanzhe Hu</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/marjan-ghazvininejad/">Marjan Ghazvininejad</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://xhan77.github.io/">Xiaochuang Han</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://shubhtuls.github.io/">Shubham Tulsiani</a><sup>1</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors affiliations">
+            <span class="author-block"><sup>1</sup>Carnegie Mellon University</span>
+            <span class="author-block"><sup>2</sup>Meta FAIR</span>
+          </div>
+          <!-- TODO: replace the two "#" hrefs with the paper and code URLs -->
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></svg>
+                </span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+                </span>
+                <span>Code</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ teaser video -->
+<section class="hero teaser" id="video">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video data-autoplay-visible muted loop playsinline controls preload="metadata" poster="static/images/teaser_poster.jpg" src="static/videos/teaser.mp4"></video>    </div>
+  </div>
+</section>
+
+<!-- ============================================================ abstract -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Block-autoregressive diffusion models generate a sequence one block at a time <i>i.e.</i>, they
+            iteratively denoise each block while attending to the cached keys and values of the previously generated
+            (clean) blocks. In current models, the same parameters are used both to compute this context and to
+            denoise, and the same cached context is read at every noise level. In this work, we examine whether such
+            sharing is desirable. We find that the gradients for computing context and for denoising can oppose each
+            other in the shared parameters, and that denoising steps at different noise levels favor different changes
+            to the same cached context. Motivated by these observations, we propose RoSE (Role SEparation), which
+            comprises two components. First, Mixture of Roles (MoR) uses separate parameters to compute the context and
+            to denoise, without increasing the computation per token. Second, AdaCtx applies a noise-conditioned
+            transformation to the cached keys and values when they are read, which allows the cache to still be
+            computed once and reused. We show that RoSE consistently improves autoregressive diffusion models across
+            modalities, including image generation, video generation, and language modeling. More broadly, we believe
+            that it offers a practical principle for designing models that construct and reuse clean context.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ role coupling analysis (paper Sec. 3) -->
+<section class="section" id="analysis">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Role Coupling in Autoregressive Diffusion</h2>
+    <div class="content has-text-justified">
+      <p>
+        Block-autoregressive diffusion generates a sequence one block at a time. A transformer processes it with two
+        streams: the <b>clean stream</b> encodes the completed blocks and writes their keys and values to a cache, and
+        the <b>noisy stream</b> denoises the current block, reading that cache at every denoising step. In a standard
+        implementation the two streams share all parameters <i>θ</i>, so the same network acts as a
+        <span class="role-writer">writer</span> of clean context and a <span class="role-denoiser">denoiser</span> of
+        noisy blocks. This design couples the two roles in two ways: the writer and the denoiser share <i>θ</i>, and
+        one cache serves every noise level.
+      </p>
+    </div>
+    <figure class="analysis-fig is-wide">
+      <img src="static/images/analysis/role_coupling.png" alt="(a) Autoregressive diffusion with block-causal attention; (b) the writer f(·,0) builds clean K/V that the denoiser f(·,t) reads, with the same parameters; (c) successive denoising steps t and t′ read the same clean K/V.">
+    </figure>
+
+    <div class="columns analysis-cols">
+      <div class="column is-half">
+        <h3 class="title is-4 coupling-title"><span class="coupling-num is-writer">1</span>Writer–denoiser conflict</h3>
+        <figure class="analysis-fig">
+          <img src="static/images/analysis/writer_conflict.png" alt="Mean cosine between writer and denoiser gradients per transformer block, for self-attention, cross-attention and FFN; mostly negative.">
+        </figure>
+        <div class="content has-text-justified">
+          <p>
+            The shared weights receive two gradients: <i>g</i><sub>denoiser</sub> from denoising and
+            <i>g</i><sub>writer</sub> from the later blocks that read the cache. In the Wan2.2-TI2V-5B video model,
+            their cosine is negative in most transformer blocks, so the two roles pull the shared weights in opposite
+            directions.
+          </p>
+        </div>
+      </div>
+      <div class="column is-half">
+        <h3 class="title is-4 coupling-title"><span class="coupling-num is-reader">2</span>Noise-dependent context demands</h3>
+        <figure class="analysis-fig">
+          <img src="static/images/analysis/context_demands.png" alt="Normalized similarity R_uv between cache gradients from noise bins B1 to B4 on ImageNet-256 and video; the cleanest and noisiest bins are nearly orthogonal.">
+        </figure>
+        <div class="content has-text-justified">
+          <p>
+            Every denoising step reads the same cache. We take the gradient of the denoiser loss with respect to the
+            cached keys and values at each noise level, and compare noise bins with the normalized similarity
+            <i>R<sub>uv</sub></i>. On ImageNet-256 and video, the cleanest and noisiest bins ask for nearly orthogonal
+            changes (orange bar).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content has-text-justified">
+      <p>
+        RoSE targets both couplings: Mixture of Roles (MoR) gives the writer and the denoiser separate parameters, and
+        AdaCtx adapts the cached keys and values to the denoiser's noise level when they are read. The results below
+        compare <span class="label-rose">RoSE</span> with the shared-parameter <span class="label-base">Base</span> model.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ video results -->
+<section class="section" id="results-video">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Text-to-Video Generation</h2>
+    <!-- Fig. 5 videos -->
+    <h3 class="title is-4 subsection-title">Full videos of the qualitative comparison
+      <span class="tag-note">6 chunks</span></h3>
+      <div class="columns is-multiline is-centered compare-grid is-three">
+        <div class="column is-one-third">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/fig5_drone.mp4"></video>
+            <p class="prompt">“A drone colliding with a statue, parts breaking off.”</p>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/fig5_cat.mp4"></video>
+            <p class="prompt">“A cat wearing sunglasses at a pool.”</p>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/fig5_penguin.mp4"></video>
+            <p class="prompt">“A penguin flies into the mouth of a blue whale breaking the surface of the water.”</p>
+          </div>
+        </div>
+      </div>
+
+    <!-- shared first chunk -->
+    <h3 class="title is-4 subsection-title">Continuing from a shared first chunk</h3>
+    <p class="content has-text-justified">
+      Conditioned on the same first video chunk.
+    </p>
+
+    <h4 class="title is-5 subsection-title">6 chunks <span class="tag-note">training length</span></h4>
+      <div class="columns is-multiline is-centered compare-grid">
+        <div class="column is-half">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/c6_p000.mp4"></video>
+            <p class="prompt">“A dragonfly flying on top of a flower beside a hummingbird.”</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/c6_p097.mp4"></video>
+            <p class="prompt">“a bear catching a salmon in its powerful jaws”</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/c6_p105.mp4"></video>
+            <p class="prompt">“An astronaut feeding ducks on a sunny afternoon, reflection from the water.”</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/c6_p244.mp4"></video>
+            <p class="prompt">“A skateboarder accelerating down a steep hill, gaining speed rapidly.”</p>
+          </div>
+        </div>
+      </div>
+
+    <h4 class="title is-5 subsection-title">12 chunks <span class="tag-note">2× training length</span></h4>
+      <div class="columns is-multiline is-centered compare-grid">
+        <div class="column is-half">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/c12_p052.mp4"></video>
+            <p class="prompt">“a woman wearing a green dress and a sun hat taking a pleasant stroll in Mumbai India during a beautiful sunset”</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="compare">
+            <div class="compare-head"><span class="label-base">Base</span><span class="label-rose">RoSE (ours)</span></div>
+            <video data-autoplay-visible muted loop playsinline controls preload="metadata" src="static/videos/c12_p014.mp4"></video>
+            <p class="prompt">“A group of vintage muscle cars rev their engines before drag racing down a straight strip of asphalt.”</p>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ============================================================ ImageNet results -->
+<section class="section" id="results-imagenet">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Class-Conditional ImageNet-256</h2>
+    <p class="content has-text-justified section-intro">
+      Samples from the ACDiT-XL backbone (Base) and the same backbone with RoSE, shown in the qualitative comparison
+      of the paper. Each column shows one class.
+    </p>
+    <div class="imagenet-grid">
+      <div></div>
+      <div class="class-label">giant panda</div>
+      <div class="class-label">lighthouse</div>
+      <div class="class-label">space shuttle</div>
+      <div class="class-label">corgi</div>
+      <div class="class-label">king penguin</div>
+      <div class="class-label">sports car</div>
+
+      <div class="row-label label-base">Base</div>
+      <img src="static/images/imagenet/base_0.png" alt="Base, giant panda">
+      <img src="static/images/imagenet/base_1.png" alt="Base, lighthouse">
+      <img src="static/images/imagenet/base_2.png" alt="Base, space shuttle">
+      <img src="static/images/imagenet/base_3.png" alt="Base, corgi">
+      <img src="static/images/imagenet/base_4.png" alt="Base, king penguin">
+      <img src="static/images/imagenet/base_5.png" alt="Base, sports car">
+
+      <div class="row-label label-rose">RoSE</div>
+      <img src="static/images/imagenet/ours_0.png" alt="RoSE, giant panda">
+      <img src="static/images/imagenet/ours_1.png" alt="RoSE, lighthouse">
+      <img src="static/images/imagenet/ours_2.png" alt="RoSE, space shuttle">
+      <img src="static/images/imagenet/ours_3.png" alt="RoSE, corgi">
+      <img src="static/images/imagenet/ours_4.png" alt="RoSE, king penguin">
+      <img src="static/images/imagenet/ours_5.png" alt="RoSE, sports car">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ language modeling -->
+<section class="section" id="results-language">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Language Modeling</h2>
+    <p class="content has-text-justified section-intro">
+      We follow BD3-LM on OpenWebText: 1024-token sequences with 16-token blocks, fine-tuned for 20k steps from its
+      public single-block pretrained checkpoint. Masked diffusion has no continuous noise level for AdaCtx to condition
+      on, so <span class="label-rose">RoSE</span> uses MoR alone here (labeled MoR in the plots).
+    </p>
+
+    <div class="columns lm-row">
+      <div class="column is-one-third">
+        <h4 class="title is-5 subsection-title">Generation length</h4>
+        <div class="lm-body is-table">
+          <table class="lm-table">
+            <thead>
+              <tr><th rowspan="2">Model</th><th>1024 tokens</th><th>2048 tokens</th></tr>
+              <tr><th>1&times; train</th><th>2&times; train</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="label-base">Base</td><td>35.64 &plusmn; 0.72</td><td>32.71 &plusmn; 0.75</td></tr>
+              <tr><td class="label-rose">RoSE</td><td><b>34.53</b> &plusmn; 0.24</td><td><b>32.01</b> &plusmn; 0.34</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">GPT-2 Large generative perplexity &darr; of samples at 1&times; and 2&times; the training length.</p>
+      </div>
+      <div class="column is-one-third">
+        <h4 class="title is-5 subsection-title">Block size</h4>
+        <figure class="lm-body lm-fig">
+          <img src="static/images/language/blocksize_owt.png" alt="NELBO perplexity of Base and MoR on OpenWebText with 4, 8 and 16 tokens per block; MoR is lower at every block size.">
+        </figure>
+        <p class="caption">NELBO perplexity of 1024-token sequences with 4, 8, or 16 tokens per block.</p>
+      </div>
+      <div class="column is-one-third">
+        <h4 class="title is-5 subsection-title">Training dynamics</h4>
+        <figure class="lm-body lm-fig">
+          <img src="static/images/language/training_owt.png" alt="Masked diffusion training loss of Base and MoR over 20k fine-tuning steps on OpenWebText; MoR is lower toward the end of training.">
+        </figure>
+        <p class="caption">Training loss over 20k fine-tuning steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered is-size-7">
+          <p>
+            This page is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project
+            page template, licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+            Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
